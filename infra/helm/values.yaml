@@ -1,0 +1,21 @@
+image:
+  repository: harbor.kurort.local/kurort/api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+replicaCount: 2
+resources:
+  requests: { cpu: "500m", memory: "512Mi" }
+  limits: { cpu: "2", memory: "2Gi" }
+env:
+  KURORT_ENV: prod
+  KURORT_LLM_ENABLED: "0"
+  KURORT_BANDIT_ENABLED: "0"
+service:
+  port: 8080
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+nodeSelector: {}
+tolerations: []

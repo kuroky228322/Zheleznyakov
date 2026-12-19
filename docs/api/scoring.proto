@@ -1,0 +1,44 @@
+syntax = "proto3";
+package kurort.scoring.v1;
+
+service Scoring {
+  rpc Recommend (RecommendRequest) returns (RecommendResponse);
+  rpc NoShow (NoShowRequest) returns (NoShowResponse);
+}
+
+message Profile {
+  int32 age = 1;
+  string sex = 2;
+  double bmi = 3;
+  repeated string icd10 = 4;
+  repeated string goals = 5;
+  double budget_rub = 6;
+  int32 duration_days = 7;
+  bool pregnant = 8;
+}
+
+message RecommendRequest {
+  string request_id = 1;
+  Profile profile = 2;
+  map<string, string> context = 3;
+  int32 top_n = 4;
+}
+
+message Item {
+  string program_id = 1;
+  double score = 2;
+  string medical_status = 3;
+  string explanation = 4;
+}
+
+message RecommendResponse {
+  string model_version = 1;
+  string featureset_version = 2;
+  repeated Item items = 3;
+  repeated string excluded_by_rules = 4;
+  bool fallback_used = 5;
+  double latency_ms = 6;
+}
+
+message NoShowRequest { map<string, double> features = 1; }
+message NoShowResponse { double probability = 1; string risk_class = 2; }

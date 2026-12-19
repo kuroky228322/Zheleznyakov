@@ -1,0 +1,43 @@
+asyncapi: 2.6.0
+info:
+  title: KURORT.AI events
+  version: 1.0.0
+servers:
+  kafka:
+    url: kafka.kurort.local:9092
+    protocol: kafka
+channels:
+  application.created:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            application_id: { type: string }
+            ts: { type: string, format: date-time }
+            channel: { type: string }
+  booking.paid:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            booking_id: { type: string }
+            prepayment_share: { type: number }
+  stay.completed:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            booking_id: { type: string }
+            outcome: { type: string, enum: [completed, cancelled, no_show] }
+  feedback.created:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            request_id: { type: string }
+            program_id: { type: string }
+            label: { type: integer }

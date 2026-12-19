@@ -1,0 +1,125 @@
+openapi: 3.1.0
+info:
+  title: KURORT.AI API
+  version: 1.0.0
+  description: >
+    Рекомендации программ, риск срыва брони, скрининг противопоказаний,
+    прогноз загрузки. Продукт не является медицинским изделием.
+servers:
+  - url: https://api.kurort.local
+security:
+  - oauth2: []
+paths:
+  /healthz:
+    get:
+      summary: Liveness
+      security: []
+      responses:
+        "200": { description: OK }
+  /readyz:
+    get:
+      summary: Readiness
+      security: []
+      responses:
+        "200": { description: OK }
+  /v1/recommendations:
+    post:
+      summary: Top-N программ по анкете и контексту
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RecommendationRequest" }
+      responses:
+        "200":
+          description: Результат ранжирования
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RecommendationResponse" }
+        "422": { description: Ошибка валидации анкеты }
+  /v1/risk/no-show:
+    post:
+      summary: Вероятность и класс риска срыва брони
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RecommendationRequest" }
+      responses:
+        "200": { description: Скор риска }
+  /v1/contraindications/check:
+    post:
+      summary: Детерминированный скрининг (требует вердикта врача)
+      responses:
+        "200": { description: allowed / restricted / forbidden + findings }
+  /v1/forecast/occupancy:
+    post:
+      summary: Прогноз загрузки с квантилями P10/P50/P90
+      responses:
+        "200": { description: Ряд прогноза }
+  /v1/explanations:
+    post:
+      summary: Текстовое обоснование (RAG, потоково)
+      responses:
+        "200": { description: Объяснение с цитатами }
+  /v1/feedback:
+    post:
+      summary: События обратной связи для дообучения
+      responses:
+        "202": { description: Принято }
+  /v1/models:
+    get:
+      summary: Реестр моделей и версий
+      responses:
+        "200": { description: Список моделей }
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://sso.kurort.local/token
+          scopes: {}
+  schemas:
+    Profile:
+      type: object
+      required: [age, sex]
+      properties:
+        age: { type: integer, minimum: 1, maximum: 119 }
+        sex: { type: string, enum: [M, F] }
+        bmi: { type: number }
+        icd10: { type: array, items: { type: string } }
+        goals: { type: array, items: { type: string } }
+        budget_rub: { type: number }
+        duration_days: { type: integer }
+        pregnant: { type: boolean }
+    RecommendationRequest:
+      type: object
+      required: [profile]
+      properties:
+        request_id: { type: string }
+        profile: { $ref: "#/components/schemas/Profile" }
+        context: { type: object }
+        options: { type: object }
+    Item:
+      type: object
+      properties:
+        program_id: { type: string }
+        score: { type: number }
+        price_rub: { type: number }
+        medical_status: { type: string, enum: [allowed, needs_physician_review] }
+        reasons: { type: array, items: { type: object } }
+        explanation: { type: string }
+    RecommendationResponse:
+      type: object
+      properties:
+        model_version: { type: string }
+        featureset_version: { type: string }
+        items: { type: array, items: { $ref: "#/components/schemas/Item" } }
+        excluded_by_rules: { type: array, items: { type: string } }
+        fallback_used: { type: boolean }
+        latency_ms: { type: number }

@@ -1,0 +1,20 @@
+[
+  {"program_id": "PRG-001", "title": "Кардиологическая реабилитация", "price_rub": 92000,
+   "duration_days": 14, "goals": ["cardio", "rehabilitation"], "icd10_indications": ["I10", "I20", "I25"],
+   "procedures": ["lfk", "balneotherapy", "electrophoresis"], "intensity": "low", "adult_only": true, "rating": 4.6},
+  {"program_id": "PRG-018", "title": "Опорно-двигательный профиль", "price_rub": 84200,
+   "duration_days": 14, "goals": ["rehabilitation"], "icd10_indications": ["M42", "M54", "M17"],
+   "procedures": ["lfk", "mud_therapy", "massage", "kinesiotherapy"], "intensity": "medium", "adult_only": true, "rating": 4.8},
+  {"program_id": "PRG-024", "title": "Антистресс и сон", "price_rub": 61000,
+   "duration_days": 10, "goals": ["stress"], "icd10_indications": ["F41", "G47"],
+   "procedures": ["massage", "aromatherapy", "hydrotherapy"], "intensity": "low", "adult_only": true, "rating": 4.5},
+  {"program_id": "PRG-031", "title": "Метаболический профиль", "price_rub": 78000,
+   "duration_days": 14, "goals": ["weight", "detox"], "icd10_indications": ["E66", "E11"],
+   "procedures": ["lfk", "sauna", "dietotherapy", "hydrotherapy"], "intensity": "high", "adult_only": true, "rating": 4.3},
+  {"program_id": "PRG-042", "title": "Дыхательная система", "price_rub": 69000,
+   "duration_days": 12, "goals": ["rehabilitation"], "icd10_indications": ["J44", "J45"],
+   "procedures": ["halotherapy", "inhalation", "lfk"], "intensity": "low", "adult_only": false, "rating": 4.4},
+  {"program_id": "PRG-055", "title": "Общетонизирующая программа", "price_rub": 54000,
+   "duration_days": 7, "goals": ["stress", "detox"], "icd10_indications": [],
+   "procedures": ["massage", "hydrotherapy", "lfk"], "intensity": "low", "adult_only": false, "rating": 4.2}
+]
